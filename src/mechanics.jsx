@@ -2,7 +2,7 @@ import { useState } from "react";
 //import react items
 import StandartP from "./standartP.jsx";
 //import standart
-import emotionGuide from './assets/Emotions_Guide.webp'
+import emotionGuide from './assets/Emotions_guide.webp'
 import "./App.css";
 //import css
 
