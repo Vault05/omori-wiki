@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import StandartP from "./standartP.jsx";
 import "./App.css";
-
-const API = "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "https://omori-wiki-backend.onrender.com";  
 const CATEGORIES = ["Dicas", "Dúvidas", "Teorias", "Arte", "Discussão"];
 const getUser = () => localStorage.getItem("omoriUser");
 
@@ -37,7 +36,7 @@ function PostForm({ user, onClose, onCreated }) {
         if (image) formData.append("image", image);
         try {
             // Sem header Content-Type: o navegador coloca o correto (com o "boundary")
-            const res = await fetch(`${API}/api/posts`, { method: "POST", body: formData });
+            const res = await fetch(`${API_URL}/api/posts`, { method: "POST", body: formData });
             const data = await res.json();
             if (data.success) {
                 onCreated(data.post);
@@ -108,7 +107,7 @@ function PostCard({ post, onLike, onReply }) {
             {post.content.split("\n").filter(Boolean).map((p, i) => (<p key={i}>{p}</p>))}
 
             {post.image && (
-                <img className="forumPostImg" src={`${API}/uploads/${post.image}`} alt={post.title} />
+                <img className="forumPostImg" src={`${API_URL}/uploads/${post.image}`} alt={post.title} />
             )}
 
             {post.spoiler && (
@@ -179,7 +178,7 @@ useEffect(() => {
     const fetchPosts = async () => {
         try {
             const query = user ? `?user=${encodeURIComponent(user)}` : "";
-            const res = await fetch(`${API}/api/posts${query}`);
+            const res = await fetch(`${API_URL}/api/posts${query}`);
             if (!res.ok) throw new Error();
             const data = await res.json();
             if (!cancelled) {
@@ -203,7 +202,7 @@ useEffect(() => {
     const handleLike = async (postId) => {
         if (!user) { alert("Entre na sua conta para curtir."); return; }
         try {
-            const res = await fetch(`${API}/api/posts/${postId}/like`, {
+            const res = await fetch(`${API_URL}/api/posts/${postId}/like`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ user }),
@@ -219,7 +218,7 @@ useEffect(() => {
     const handleReply = async (postId, text) => {
         if (!user) { alert("Entre na sua conta para comentar."); return false; }
         try {
-            const res = await fetch(`${API}/api/posts/${postId}/reply`, {
+            const res = await fetch(`${API_URL}/api/posts/${postId}/reply`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ author: user, text }),

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import './App.css';
+const API_URL = import.meta.env.VITE_API_URL || "https://omori-wiki-backend.onrender.com";  
 function AuthModal({ isOpen, onClose, onLoginSuccess }) {
     const [isSignup, setIsSignup] = useState(false);
     const [user, setUser] = useState("");
@@ -21,7 +22,7 @@ function AuthModal({ isOpen, onClose, onLoginSuccess }) {
         e.preventDefault();
         setError("");
         setSuccessMsg("");
-        const endpoint = isSignup ? "http://localhost:5000/api/signup" : "http://localhost:5000/api/login";
+        const endpoint = isSignup ? `${API_URL}/api/signup` : `${API_URL}/api/login`;
         try {
             const res = await fetch(endpoint, {
                 method: "POST",
