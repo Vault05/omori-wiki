@@ -2061,7 +2061,7 @@ select.forumInput { cursor: pointer; }
   cursor: pointer;
   transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.cardContainer:nth-child(3n + 1) { transform: rotate(1deg) };
+.cardContainer:nth-child(3n + 1) { transform: rotate(1deg); }
 .cardContainer:nth-child(3n + 2) { transform: rotate(-1.9deg); }
 .cardContainer:nth-child(3n + 3) { transform: rotate(0.9deg); }
 
